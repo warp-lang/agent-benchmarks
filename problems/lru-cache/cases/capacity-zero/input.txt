@@ -1,0 +1,7 @@
+0
+5
+put a 1
+get a
+put b 2
+get b
+get a

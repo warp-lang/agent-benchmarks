@@ -1,0 +1,10 @@
+2
+8
+put a 0
+put b 1000000000
+get a
+get b
+get c
+put c 42
+get a
+get b

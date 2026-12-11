@@ -1,0 +1,3 @@
+# Warp files are text: LF in the index and on every checkout, so a boilerplate
+# folder an agent copies is one file rather than two spellings of it.
+*.warp text eol=lf

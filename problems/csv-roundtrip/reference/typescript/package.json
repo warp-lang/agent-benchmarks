@@ -1,0 +1,5 @@
+{
+  "name": "csv-roundtrip",
+  "private": true,
+  "type": "module"
+}

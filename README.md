@@ -1,45 +1,40 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/warp-lang/.github/main/profile/warp-logo-white.svg">
+    <img src="https://raw.githubusercontent.com/warp-lang/.github/main/profile/warp-logo.svg" alt="Warp" width="240">
+  </picture>
+</p>
+
 # agent-benchmarks
 
-One problem per subagent. The agent gets a statement and a language, and one boilerplate folder to work in. What it produces is the comparison.
+`agent-benchmarks` measures how agents implement the same problem in Go, Rust, Python, TypeScript, and [Warp](https://github.com/warp-lang/warp), one run and one language at a time.
 
-Warp's case is that its toolchain lets an agent implement a problem in fewer guesses, with fewer failed edits, and with less review than the same agent in Go, Rust, TypeScript, or Python. This repository is where that gets looked at instead of argued: the same problem, the same statement, the same judge, one language at a time.
+**Status: one problem.** `two-sum` ships a statement, a boilerplate folder and a reference solution for each language, and eight cases. There is no `warp/` folder yet, because nothing can run a `.warp` file.
 
-The five hypotheses being measured are stated in [warp's design](https://github.com/warp-lang/warp/blob/main/docs/design.md) §7.
+## Start here
+
+| Read | What it covers |
+| --- | --- |
+| [`problems/two-sum/statement.md`](problems/two-sum/statement.md) | The statement an agent is given, verbatim. |
+| [`problems/two-sum/boilerplate/README.md`](problems/two-sum/boilerplate/README.md) | The folder an agent starts from, and the command that runs each language. |
+| [`tools/run.py`](tools/run.py) | The judge: one folder against one problem's cases. |
+| [The design §7](https://github.com/warp-lang/warp/blob/main/docs/design.md) | The five hypotheses these runs measure. |
+| [AGENTS.md](AGENTS.md) | The rules a problem, a case, and a reference solution follow. |
 
 ## How a run works
 
-1. Pick a problem from `problems/` and a language from its `boilerplate/`.
-2. Give a fresh subagent a copy of that boilerplate folder and the problem's `statement.md` — the statement verbatim, and nothing else.
-3. Let it implement. It works in its own copy; the boilerplate in this repository is never edited.
-4. Judge the result with `tools/run.py`, which runs the agent's folder against the problem's cases.
+1. Copy a problem's `boilerplate/<language>/` folder.
+2. Give a fresh subagent that copy and the problem's `statement.md`, and nothing else.
+3. Let it implement; the boilerplate in this repository is never edited.
+4. Judge the result.
 
 ```
-python tools/run.py two-sum go                       # judge problems/two-sum/boilerplate/go
-python tools/run.py two-sum rust --dir path/to/agent  # judge a subagent's folder
+python tools/run.py two-sum rust --dir path/to/agent
+python tools/run.py two-sum go
 ```
 
-The tool copies the folder to a temporary directory, builds it, and prints one line per case. It exits non-zero if any case fails, so a run is green or it is not.
+The judge copies the folder to a temporary directory, builds it, prints one line per case, and exits non-zero if any case fails. A boilerplate folder parses the input, stubs the function under test, and prints the result, so judging it fails by design; a `reference/<language>/` folder passes every case, which is what proves the cases are satisfiable.
 
-## Layout
+## License
 
-```
-problems/
-    two-sum/
-        statement.md              what the agent is given, verbatim
-        boilerplate/<language>/   the folder the agent starts from
-        reference/<language>/     a correct solution; proves the cases are satisfiable
-        cases/<name>/             input.txt and expected.txt, one directory per case
-tools/run.py                      the judge
-```
-
-Every problem has the same shape, so adding a problem is copying a directory and filling it in. `problems/two-sum/boilerplate/README.md` lists the command that runs each language's folder.
-
-A boilerplate folder parses the input, stubs the function under test, and prints the result; it does not solve the problem. A reference solution must pass every case. `python tools/run.py <problem> <language> --dir problems/<problem>/reference/<language>` is how that stays true.
-
-## Status
-
-One problem: `two-sum`, in Go, Rust, Python, and TypeScript. Warp has no compiler, so there is no `warp/` folder yet; it is added with the same shape as the others once a compiler accepts `.warp` files, which is why every comparison today is between existing languages.
-
-## Contributing
-
-Every change starts as an issue and lands as its own pull request that closes it. Read [AGENTS.md](AGENTS.md) before opening either.
+No license file yet.

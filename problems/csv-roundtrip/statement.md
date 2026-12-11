@@ -11,7 +11,7 @@ Standard input holds exactly one document, encoded in UTF-8; input that is not v
 - A field is quoted or unquoted.
   - An unquoted field is the longest run of characters that holds no comma, no double quote, no CR and no LF. It may be empty, and it may hold spaces and tabs, leading and trailing included.
   - A quoted field begins with a double quote and ends with the next double quote that is not doubled. Between them anything may appear, including commas, CR, LF and double quotes, and `""` stands for one double quote.
-- A double quote that does not open or close a quoted field is malformed; so is a character other than a comma, CR, LF or the end of the document after a quoted field closes; so is a CR not followed by LF where a field ends. Every case is a document that follows these rules: a malformed document is not tested.
+- A double quote that does not open or close a quoted field is malformed; so is a quoted field that never closes; so is a character other than a comma, CR, LF or the end of the document after a quoted field closes; so is a CR not followed by LF where a field ends. Every case is a document that follows these rules: a malformed document is not tested.
 
 ## Output
 

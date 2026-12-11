@@ -1,0 +1,1 @@
+{"bom":false,"rows":[["é😀","x\ty"]],"serialized":"é😀,x\ty\r\n","roundtrip":true}

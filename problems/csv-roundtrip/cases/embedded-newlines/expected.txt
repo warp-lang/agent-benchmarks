@@ -1,0 +1,1 @@
+{"bom":false,"rows":[["line1\r\nline2","b"],["c\n d","e"]],"serialized":"\"line1\r\nline2\",b\r\n\"c\n d\",e\r\n","roundtrip":true}

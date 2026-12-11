@@ -1,0 +1,1 @@
+{"bom":false,"rows":[["He said \"hi\"","x"]],"serialized":"\"He said \"\"hi\"\"\",x\r\n","roundtrip":true}

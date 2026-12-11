@@ -1,0 +1,5 @@
+{
+  "name": "json-parser",
+  "private": true,
+  "type": "module"
+}

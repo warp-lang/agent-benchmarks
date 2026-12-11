@@ -1,0 +1,9 @@
+# Build output from running a reference or boilerplate folder in place.
+/problems/*/reference/*/out/
+/problems/*/reference/*/target/
+/problems/*/reference/*/node_modules/
+/problems/*/boilerplate/*/out/
+/problems/*/boilerplate/*/target/
+/problems/*/boilerplate/*/node_modules/
+/problems/*/reference/*/Cargo.lock
+/problems/*/boilerplate/*/Cargo.lock

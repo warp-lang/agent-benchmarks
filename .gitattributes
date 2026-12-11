@@ -1,0 +1,2 @@
+# A case is judged by its bytes: never translate line endings in a case.
+problems/*/cases/** -text

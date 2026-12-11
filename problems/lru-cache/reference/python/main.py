@@ -43,8 +43,11 @@ def main() -> None:
 
     results, entries = lru(capacity, ops)
     out = [str(result) for result in results]
-    out.extend(f"{key} {value}" for key, value in entries)
-    print("\n".join(out) if out else "empty")
+    if entries:
+        out.extend(f"{key} {value}" for key, value in entries)
+    else:
+        out.append("empty")
+    print("\n".join(out))
 
 
 if __name__ == "__main__":

@@ -40,11 +40,12 @@ fn main() {
     for result in &results {
         println!("{}", result);
     }
-    for entry in &entries {
-        println!("{} {}", entry.key, entry.value);
-    }
-    if results.is_empty() && entries.is_empty() {
+    if entries.is_empty() {
         println!("empty");
+    } else {
+        for entry in &entries {
+            println!("{} {}", entry.key, entry.value);
+        }
     }
 }
 

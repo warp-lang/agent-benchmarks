@@ -54,11 +54,12 @@ func main() {
 	for _, result := range results {
 		fmt.Println(result)
 	}
-	for _, stored := range entries {
-		fmt.Println(stored.key, stored.value)
-	}
-	if len(results) == 0 && len(entries) == 0 {
+	if len(entries) == 0 {
 		fmt.Println("empty")
+	} else {
+		for _, stored := range entries {
+			fmt.Println(stored.key, stored.value)
+		}
 	}
 }
 

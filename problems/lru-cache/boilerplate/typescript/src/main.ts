@@ -32,5 +32,9 @@ if (input.trim().length === 0) process.exit(0);
 const { capacity, ops } = parse(input);
 const { results, entries } = lru(capacity, ops);
 const out = results.map(String);
-for (const [key, value] of entries) out.push(`${key} ${value}`);
-console.log(out.length > 0 ? out.join("\n") : "empty");
+if (entries.length === 0) {
+  out.push("empty");
+} else {
+  for (const [key, value] of entries) out.push(`${key} ${value}`);
+}
+console.log(out.join("\n"));

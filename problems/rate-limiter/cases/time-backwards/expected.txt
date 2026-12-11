@@ -1,0 +1,6 @@
+allowed
+allowed
+allowed
+denied
+denied
+allowed

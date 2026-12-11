@@ -31,9 +31,10 @@
 ```
 python tools/run.py two-sum rust --dir path/to/agent
 python tools/run.py two-sum go
+python tools/run.py two-sum all
 ```
 
-The judge copies the folder to a temporary directory, builds it, prints one line per case, and exits non-zero if any case fails. A boilerplate folder parses the input, stubs the function under test, and prints the result, so judging it fails by design; a `reference/<language>/` folder passes every case, which is what proves the cases are satisfiable.
+The judge copies the folder to a temporary directory, builds it, prints one line per case, and exits non-zero if any case fails. `all` judges every language in turn: one whose toolchain is not installed is reported as skipped, with the binary the judge looked for, the others are still judged, and the exit code says which happened — 0 every case passed, 1 a case failed, 2 a language could not run. A boilerplate folder parses the input, stubs the function under test, and prints the result, so judging it fails by design; a `reference/<language>/` folder passes every case, which is what proves the cases are satisfiable.
 
 ## License
 

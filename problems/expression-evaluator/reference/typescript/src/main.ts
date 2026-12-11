@@ -77,6 +77,10 @@ class Parser {
     throw new Failure(this.position + 1);
   }
 
+  kindIs(kind: Kind): boolean {
+    return this.kind === kind;
+  }
+
   expression(): Node {
     let node = this.term();
     while (this.kind === "+" || this.kind === "-") {
@@ -125,7 +129,7 @@ class Parser {
     if (this.kind === "(") {
       this.advance();
       const inner = this.expression();
-      if (this.kind !== ")") throw new Failure(this.offset);
+      if (!this.kindIs(")")) throw new Failure(this.offset);
       this.advance();
       return inner;
     }

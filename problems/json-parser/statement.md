@@ -46,9 +46,9 @@ The reported position is that of the first character the document cannot be read
 
 - a value that may not start here reports that character, so a byte-order mark is `1 1` and `[] x` fails at the `x`;
 - a misspelled `true`, `false` or `null` reports the first character that differs, so `nul` fails at the end of the input;
-- a number reports the first character after the longest prefix that follows the number grammar, so `01` fails at the `1`, `1.` and `1e` at the end of the input, and `+1` at the `+`;
+- a number reports the character where the number stops being readable as the grammar allows, or the end of the input when it runs out inside one, so `01` fails at the `1`, `1.` and `1e` at the end of the input, `1.e5` at the `e`, and `+1` at the `+`;
 - an unterminated string reports the end of the input, and a raw code point below U+0020 inside a string reports that character;
-- an escape other than the eight listed above and `\u` reports the character after the backslash, and the four hexadecimal digits after `\u` report the first character that is not one of them, or the end of the input;
+- an escape other than `\"`, `\\`, `\/`, `\b`, `\f`, `\n`, `\r`, `\t` and `\u` reports the character after the backslash, and the four hexadecimal digits after `\u` report the first character that is not one of them, or the end of the input;
 - a surrogate escape that is not part of a pair reports the backslash that begins it;
 - a missing `:`, `,`, `]` or `}` reports the character where it was required and not found, so `[1,]` fails at the `]` and `{"a" 1}` at the `1`;
 - a repeated key reports the double quote that opens the repeated key;

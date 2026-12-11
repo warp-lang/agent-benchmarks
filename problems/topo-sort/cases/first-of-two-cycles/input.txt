@@ -1,0 +1,11 @@
+5
+a
+b
+x
+y
+c
+4
+a b
+b a
+x y
+y x

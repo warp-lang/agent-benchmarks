@@ -1,0 +1,10 @@
+3
+a
+b
+c
+5
+a b
+a b
+b c
+b c
+a b
